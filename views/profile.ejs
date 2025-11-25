@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="/StyleSheets/style.css">
+    <link rel="stylesheet" href="/bootstrap-5.3.3-dist/css/bootstrap.min.css">
+</head>
+
+<body style="background-color: blanchedalmond;">
+    <!-- Navbar -->
+    <nav class="position-fixed w-100 top-0">
+        <div class="navbar h-50 d-flex flex-wrap justify-content-between align-items-center bg-success p-2 w-100">
+            <h3 style="width: 20%;" class="text-center text-light">To Do List</h3>
+            <ul class="list d-flex justify-content-center gap-3 list-unstyled mb-0 w-50 text-light"
+                style="width: 55%; margin-left: auto;">
+                <li><a href="/home" class="text-light text-decoration-none"><b>Home</b></a></li>
+                <li><a href="/to-do" class="text-light text-decoration-none"><b>To-Do</b></a></li>
+                <li><a href="/inprogress" class="text-light text-decoration-none"><b>InProgress</b></a></li>
+                <li><a href="/completed" class="text-light text-decoration-none"><b>Completed</b></a></li>
+            </ul>
+            <ul class="d-flex justify-content-end gap-4 mt-2" style="width: 20%; margin: auto; margin-right: 0px;">
+                <h6 class="rounded bg-warning p-1 text-dark">
+                    <%= user.username %>
+                </h6>
+                <li><a href="/logout" class="text-light rounded text-decoration-none bg-danger p-1">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Edit Task Form -->
+    <% if (task) { %>
+        <div class="input-box mt-5 text-center">
+            <form action="/update/<%= task._id %>" method="post">
+                <div class="input-field d-flex gap-3 justify-content-center p-3 border rounded">
+                    <input class="p-2" type="text" name="title" placeholder="Title" value="<%= task.title %>">
+                    <input class="p-2" type="text" name="description" placeholder="Description"
+                        value="<%= task.description %>">
+                    <input class="p-2" type="text" name="status" placeholder="Status" value="<%= task.status %>">
+                    <input class="btn btn-primary fw-bold w-25" type="submit" value="Update">
+                </div>
+            </form>
+        </div>
+        <% } else { %>
+            <!-- Add Task Form -->
+            <div class="input-box text-center" style="margin: auto; margin-top: 100px;">
+                <form action="/task/create" method="post">
+                    <div class="input-field d-flex gap-3 justify-content-center p-3 border rounded">
+                        <input class="p-2" type="text" name="title" placeholder="Title" required>
+                        <input class="p-2" type="text" name="description" placeholder="Description">
+                        <input class="p-2" type="text" name="status" placeholder="Status" required>
+                        <input class="btn btn-success fw-bold w-25" type="submit" value="Add">
+                    </div>
+                </form>
+            </div>
+            <% } %>;
+                <!-- Tasks Table -->
+                <div class="show-list mt-5 p-5" style="margin: auto;">
+                    <% if (alltasks.length> 0) { %>
+                        <div class="show-heading mb-1 text-center d-flex justify-content-center">
+                            <h6>All Tasks</h6>
+                            <h6>(Status: To Do | In Progress | Completed)</h6>
+                        </div>
+                        <table class="text-center mb-3"
+                            style="max-width: 1000px; margin: auto; table-layout: fixed; width: 100%;">
+
+                            <tr class="bg-warning">
+                                <th style="width: 250px;">Title</th>
+                                <th style="width: 400px;">Description</th>
+                                <th style="width: 150px;">Status</th>
+                                <th style="width: 120px;">Edit</th>
+                                <th style="width: 120px;">Delete</th>
+                            </tr>
+                            <% let cnt=0 %>;
+                            <% alltasks.forEach(function(task){ %>
+                                <% if(cnt%2==1){ %>
+                                <tr style="background-color: rgb(210, 241, 99);">
+                                    <% cnt++ %>
+                                    <td class="fw-bold" style="width: 250px; word-wrap: break-word;">
+                                        <%= task.title %>
+                                    </td>
+                                    <td style="width: 400px; word-wrap: break-word;">
+                                        <%= task.description %>
+                                    </td>
+                                    <td class="text-dark fw-bold" style="width: 150px; word-wrap: break-word;">
+                                        <%= task.status %>
+                                    </td>
+                                    <td><a href="/edit/<%= task._id %>" class="btn btn-success"
+                                            style="width: 80px;">Edit</a></td>
+                                    <td><a href="/delete/<%= task._id %>" class="btn btn-danger"
+                                            style="width: 80px;">Delete</a></td>
+                                </tr> <%}else{ %>
+                                    <% cnt++ %>;
+                                <tr style="background-color: rgb(174, 177, 249);">
+                                    <td class="fw-bold" style="width: 250px; word-wrap: break-word;">
+                                        <%= task.title %>
+                                    </td>
+                                    <td style="width: 400px; word-wrap: break-word;">
+                                        <%= task.description %>
+                                    </td>
+                                    <td class="text-dark fw-bold" style="width: 150px; word-wrap: break-word;">
+                                        <%= task.status %>
+                                    </td>
+                                    <td><a href="/edit/<%= task._id %>" class="btn btn-success"
+                                            style="width: 80px;">Edit</a></td>
+                                    <td><a href="/delete/<%= task._id %>" class="btn btn-danger"
+                                            style="width: 80px;">Delete</a></td>
+                                </tr>
+                                <%}%>
+                                <% }) %>
+
+                        </table>
+
+                        <% } else { %>
+                            <h3 class="text-center mt-3">No tasks available</h3>
+                            <% } %>
+                </div>
+
+                <script src="/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

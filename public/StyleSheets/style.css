@@ -1,0 +1,78 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+html, body{
+    width: 100%;
+    height: 100%;
+}
+.body-color{
+    background-color: beige;
+}
+.row-color{
+    background-color: rgb(191, 208, 238);
+}
+li{
+    list-style: none;
+    color: white;
+}
+.list li:hover{
+    cursor: pointer;
+    background-color: rgb(239, 183, 42);
+    border-radius: 5px;
+    padding: 0px 3px;
+}
+.nav-right a{
+    text-decoration: none;
+    color: white;
+}
+.input-box{
+    margin-left: 300px;
+    width: 800px;
+}
+.input-field{
+    background-color: rgb(150, 212, 131);
+}
+.show-heading{
+    display: flex;
+    gap: 150px;
+    margin-left: 320px;
+}
+.show-list table{
+    border: 1px solid black;
+}
+.show-list th{
+    border: 1px solid black;
+    padding: 5px;
+    text-align: center;
+}
+.show-list td{
+    border: 1px solid black;
+    padding: 5px;
+}
+.title-heading{
+    width: 200px;
+}
+.des-heading{
+    width: 400px;
+}
+.status-heading{
+    width: 150px;
+}
+.show-list{
+   margin-left: 200px;
+}
+.btn-1{
+    width: 80px;
+    padding: 3px;
+}
+.todo-table{
+    margin-left: 200px;
+}
+.show-todo-heading{
+    margin-left: 450px;
+}
+.footer{
+    height: 60px;
+    position: fixed;
+}

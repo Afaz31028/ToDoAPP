@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="/StyleSheets/style.css">
+    <link rel="stylesheet" href="/bootstrap-5.3.3-dist/css/bootstrap.min.css">
+</head>
+
+<body class="body-color">
+    <nav>
+        <div class="navbar h-50 d-flex gap-3 bg-success text-light">
+            <div class="nav-left ms-5">
+                <h3>To Do List</h3>
+            </div>
+            <div class="nav-right text-light">
+                <ul class="d-flex gap-3 me-5">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/to-do">To-Do</a></li>
+                    <li><a href="/inprogress">InProgress</a></li>
+                    <li><a href="/completed">Completed</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <% if(task){ %>
+        <div class="input-box mt-5 text-center">
+            <form action="/update/<%=task._id%>" method="post">
+                <div class="input-field text-center d-flex gap-4 p-3 border border-dark boder-1 rounded-1">
+                    <input class="p-2" type="text" name="title" placeholder="Title" value="<%=task.title%>">
+                    <input class="p-2" type="text" name="description" placeholder="Description"
+                        value="<%=task.description%>">
+                    <input class="p-2" type="text" name="status" placeholder="Status" value="<%=task.status%>">
+                    <input class="p-2 w-25 bg-primary fw-bold text-light" type="Submit" value="Update">
+                </div>
+            </form>
+        </div>
+        <%}else{ %>
+            <div class="input-box mt-5 text-center">
+                <form action="/task/create" method="post">
+                    <div class="input-field text-center d-flex gap-4 p-3 border border-dark boder-1 rounded-1">
+                        <input class="p-2" type="text" name="title" placeholder="Title">
+                        <input class="p-2" type="text" name="description" placeholder="Description">
+                        <input class="p-2" type="text" name="status" placeholder="Status">
+                        <input class="p-2 w-25 bg-primary fw-bold text-light" type="Submit" value="Add">
+                    </div>
+                </form>
+            </div>
+            <%}%>
+
+                <div class="show-list mt-5">
+                    <%if(tasks.length>0){%>
+                        <div class="show-heading">
+                            <h4>Show All Tasks</h4>
+                            <h6>(Status: To Do/ In Progress/ Completed)</h6>
+                        </div>
+                        <table>
+                            <tr class="bg-warning">
+                                <th class=" title-heading">Title</th>
+                                <th class="des-heading">Description</th>
+                                <th class="status-heading">Status</th>
+                                <th class="status-heading">Edit</th>
+                                <th class="status-heading">Delete</th>
+                            </tr>
+                            <% tasks.forEach(function(task){ %>
+                                <tr class="text-center row-color">
+                                    <td class="fw-bold">
+                                        <%=task.title%>
+                                    </td>
+                                    <td class="">
+                                        <%=task.description%>
+                                    </td>
+                                    <td class="text-danger fw-bold">
+                                        <%=task.status%>
+                                    </td>
+                                    <td><button class="btn-1 bg-success rounded-1"><a
+                                                class="text-light text-decoration-none "
+                                                href="/edit/<%=task._id%>">Edit</a></button></td>
+                                    <td><button class="btn-1 bg-danger rounded-1"><a
+                                                class="text-light text-decoration-none"
+                                                href="/delete/<%=task._id%>">Delete</a></button></td>
+                                </tr>
+                                <% }) %>
+                        </table>
+                        <%}else{%>
+                            <h3 class="show-heading mt-3">Task not available</h3>
+                            <%}%>
+                </div>
+                <script src="/Javascripts/script.js"></script>
+                <script src="/public/bootstrap-5.3.3-dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>
